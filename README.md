@@ -195,6 +195,27 @@ test.describe("Playwright NVDA", () => {
 });
 ```
 
+### Electron applications
+
+To test an [Electron](https://www.electronjs.org/) desktop application with NVDA, use `nvdaElectronTest`. NVDA is started before your application is launched, and the `electronApp`, `page` (the first window) and `nvda` fixtures are provided:
+
+```ts
+import { nvdaElectronTest as test } from "@guidepup/playwright";
+
+test.use({
+  electronLaunchOptions: { args: ["path/to/main.js"] },
+});
+
+test("I can navigate my application", async ({ page, nvda }) => {
+  await nvda.navigateToWebContent();
+  await nvda.perform(nvda.keyboardCommands.moveToNextHeading);
+
+  console.log(await nvda.lastSpokenPhrase());
+});
+```
+
+Set `electronApplicationName` if the window title neither starts with the page title nor contains the Electron application name.
+
 ### Orca example
 
 `playwright.config.ts`:
