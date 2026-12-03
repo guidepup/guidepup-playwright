@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Guidepup Electron Example</title>
+  </head>
+  <body>
+    <main>
+      <h1>Guidepup Electron Example</h1>
+      <label for="name">Your name</label>
+      <input id="name" type="text" />
+      <button type="button" id="greet">Greet</button>
+      <p id="greeting" role="status"></p>
+    </main>
+    <script>
+      document.getElementById("greet").addEventListener("click", () => {
+        const name = document.getElementById("name").value || "world";
+        document.getElementById("greeting").textContent = `Hello, ${name}!`;
+      });
+    </script>
+  </body>
+</html>

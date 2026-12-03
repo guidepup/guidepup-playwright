@@ -1,3 +1,5 @@
+export { nvdaElectronTest } from "./nvdaElectronTest";
+export type { NVDAElectronPlaywright } from "./nvdaElectronTest";
 export { nvdaTest } from "./nvdaTest";
 export type { NVDAPlaywright } from "./nvdaTest";
 export { orcaTest } from "./orcaTest";
