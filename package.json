@@ -2,8 +2,6 @@
   "name": "@guidepup/playwright",
   "version": "0.21.0",
   "description": "Screen reader automation library for Playwright testing. ",
-  "main": "lib/index.js",
-  "typings": "lib/index.d.ts",
   "author": "Craig Morten <craig.morten@hotmail.co.uk>",
   "license": "MIT",
   "repository": {
@@ -24,19 +22,23 @@
     "nvda",
     "guidepup"
   ],
+  "main": "lib/index.js",
+  "typings": "lib/index.d.ts",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "yarn clean && yarn compile",
-    "ci": "yarn clean && yarn lint && yarn build",
+    "build": "node --run clean && node --run compile",
     "clean": "rimraf lib test-results recordings",
     "compile": "tsc",
     "lint": "eslint . --ext .ts",
-    "lint:fix": "yarn lint --fix",
-    "prepublish": "yarn build",
+    "lint:fix": "node --run lint -- --fix",
+    "prepublish": "node --run build",
     "pretest": "npx playwright install chromium firefox webkit",
-    "test:nvda": "yarn test:nvda:chromium && yarn test:nvda:firefox",
-    "test:orca": "yarn test:orca:firefox",
-    "test:screenreader": "yarn test:screenreader:chromium && yarn test:screenreader:firefox",
-    "test:voiceover": "yarn test:voiceover:chromium && yarn test:voiceover:firefox && yarn test:voiceover:webkit",
+    "test:nvda": "node --run test:nvda:chromium && node --run test:nvda:firefox",
+    "test:orca": "node --run test:orca:firefox",
+    "test:screenreader": "node --run test:screenreader:chromium && node --run test:screenreader:firefox",
+    "test:voiceover": "node --run test:voiceover:chromium && node --run test:voiceover:firefox && node --run test:voiceover:webkit",
     "test:nvda:chromium": "playwright test --config ./examples/playwright-nvda/chromium.config.ts ./examples/playwright-nvda/tests/chromium/",
     "test:nvda:firefox": "playwright test --config ./examples/playwright-nvda/firefox.config.ts ./examples/playwright-nvda/tests/firefox/",
     "test:orca:firefox": "playwright test --config ./examples/playwright-orca/firefox.config.ts ./examples/playwright-orca/tests/firefox/",
@@ -44,7 +46,8 @@
     "test:screenreader:firefox": "playwright test --config ./examples/playwright-screenreader/firefox.config.ts ./examples/playwright-screenreader/tests/firefox/",
     "test:voiceover:chromium": "playwright test --config ./examples/playwright-voiceover/chromium.config.ts ./examples/playwright-voiceover/tests/chromium/",
     "test:voiceover:firefox": "playwright test --config ./examples/playwright-voiceover/firefox.config.ts ./examples/playwright-voiceover/tests/firefox/",
-    "test:voiceover:webkit": "playwright test --config ./examples/playwright-voiceover/webkit.config.ts ./examples/playwright-voiceover/tests/webkit/"
+    "test:voiceover:webkit": "playwright test --config ./examples/playwright-voiceover/webkit.config.ts ./examples/playwright-voiceover/tests/webkit/",
+    "verify": "node --run clean && node --run lint && node --run build"
   },
   "devDependencies": {
     "@guidepup/guidepup": "^0.38.0",
@@ -67,5 +70,8 @@
   "resolutions": {
     "strip-ansi": "6.0.1",
     "string-width": "4.1.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static": true
   }
 }
