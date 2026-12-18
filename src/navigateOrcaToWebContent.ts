@@ -34,7 +34,7 @@ const focusOrcaBrowser = async ({
       retryCount++
     ) {
       await orca.clearSpokenPhraseLog();
-      await orca.perform(orcaKeyCodeCommands.PresentTitle, {
+      await orca.perform(orcaKeyCodeCommands.WhereAmIPresenter.PresentTitle, {
         capture: "initial",
       });
 
@@ -81,5 +81,7 @@ export const navigateOrcaToWebContent = async ({
   await page.locator("body").click();
   await page.locator("body").blur();
 
-  await orca.perform(orcaKeyCodeCommands.StartOfFile, { capture });
+  await orca.perform(orcaKeyCodeCommands.CaretNavigator.StartOfFile, {
+    capture,
+  });
 };

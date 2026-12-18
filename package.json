@@ -50,7 +50,7 @@
     "verify": "node --run clean && node --run lint && node --run build"
   },
   "devDependencies": {
-    "@guidepup/guidepup": "^0.38.0",
+    "@guidepup/guidepup": "^0.40.0",
     "@guidepup/record": "^0.3.0",
     "@playwright/test": "^1.62.1",
     "@types/node": "^24.10.1",
@@ -64,7 +64,7 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "@guidepup/guidepup": ">=0.38.0",
+    "@guidepup/guidepup": ">=0.40.0",
     "@playwright/test": ">=1.62.1"
   },
   "resolutions": {
