@@ -31,7 +31,7 @@
     "build": "node --run clean && node --run compile",
     "clean": "rimraf lib test-results recordings",
     "compile": "tsc",
-    "lint": "eslint . --ext .ts",
+    "lint": "eslint .",
     "lint:fix": "node --run lint -- --fix",
     "prepublish": "node --run build",
     "pretest": "npx playwright install chromium firefox webkit",
@@ -50,26 +50,21 @@
     "verify": "node --run clean && node --run lint && node --run build"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@guidepup/guidepup": "^0.40.0",
     "@guidepup/record": "^0.3.0",
     "@playwright/test": "^1.62.1",
     "@types/node": "^24.10.1",
-    "@typescript-eslint/eslint-plugin": "^8.48.1",
-    "@typescript-eslint/parser": "^8.48.1",
-    "eslint": "^8.56.0",
-    "eslint-config-prettier": "^9.1.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^9.1.2",
     "rimraf": "^6.1.2",
     "ts-node": "^10.9.2",
-    "typedoc": "^0.28.15",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0"
   },
   "peerDependencies": {
     "@guidepup/guidepup": ">=0.40.0",
     "@playwright/test": ">=1.62.1"
-  },
-  "resolutions": {
-    "strip-ansi": "6.0.1",
-    "string-width": "4.1.0"
   },
   "allowScripts": {
     "ffmpeg-static": true
