@@ -1,7 +1,7 @@
 {
   "name": "@guidepup/playwright",
-  "version": "0.21.0",
-  "description": "Screen reader automation library for Playwright testing. ",
+  "version": "0.22.0",
+  "description": "Screen reader automation library for Playwright testing.",
   "author": "Craig Morten <craig.morten@hotmail.co.uk>",
   "license": "MIT",
   "repository": {
